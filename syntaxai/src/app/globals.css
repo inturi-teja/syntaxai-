@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  * {
+    border-color: var(--syntax-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% -10%, rgba(124, 60, 255, 0.13), transparent 34rem),
+      radial-gradient(circle at 85% 110%, rgba(85, 91, 255, 0.11), transparent 34rem),
+      var(--syntax-background);
+    color: var(--syntax-foreground);
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(124, 60, 255, 0.24);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    border: 1px solid var(--syntax-border);
+    background: var(--syntax-card);
+    box-shadow: var(--syntax-shadow);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .glass-panel-strong {
+    border: 1px solid var(--syntax-border);
+    background: var(--syntax-card-strong);
+    box-shadow: var(--syntax-shadow);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, var(--syntax-foreground), var(--syntax-brand-bright));
+    background-clip: text;
+    color: transparent;
+    -webkit-background-clip: text;
+  }
+
+  .hover-lift {
+    transition:
+      transform 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--syntax-border-strong);
+    box-shadow: 0 28px 80px rgba(93, 51, 163, 0.16);
+  }
+
+  .focus-ring {
+    outline: none;
+  }
+
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 3px rgba(124, 60, 255, 0.24);
+  }
+}
+
+@keyframes ambient-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.04);
+  }
+}
+
+@keyframes border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

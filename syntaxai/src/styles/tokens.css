@@ -1,0 +1,49 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-geist-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-geist-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --syntax-background: #f7f7fb;
+  --syntax-foreground: #17131f;
+  --syntax-muted: #685f75;
+  --syntax-card: rgba(255, 255, 255, 0.72);
+  --syntax-card-strong: rgba(255, 255, 255, 0.92);
+  --syntax-border: rgba(90, 55, 125, 0.14);
+  --syntax-border-strong: rgba(123, 92, 255, 0.32);
+  --syntax-brand: #7c3cff;
+  --syntax-brand-bright: #9d5cff;
+  --syntax-brand-soft: #eee8ff;
+  --syntax-grid: rgba(107, 70, 140, 0.08);
+  --syntax-shadow: 0 24px 80px rgba(72, 45, 115, 0.14);
+  color-scheme: light;
+}
+
+.dark {
+  --syntax-background: #08070b;
+  --syntax-foreground: #f7f5fb;
+  --syntax-muted: #aaa2b8;
+  --syntax-card: rgba(20, 17, 27, 0.72);
+  --syntax-card-strong: rgba(24, 20, 32, 0.94);
+  --syntax-border: rgba(255, 255, 255, 0.09);
+  --syntax-border-strong: rgba(151, 113, 255, 0.34);
+  --syntax-brand: #9668ff;
+  --syntax-brand-bright: #b68cff;
+  --syntax-brand-soft: #251b3a;
+  --syntax-grid: rgba(178, 153, 255, 0.06);
+  --syntax-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--syntax-background);
+  --color-foreground: var(--syntax-foreground);
+  --color-muted: var(--syntax-muted);
+  --color-card: var(--syntax-card);
+  --color-card-strong: var(--syntax-card-strong);
+  --color-border: var(--syntax-border);
+  --color-brand: var(--syntax-brand);
+  --color-brand-bright: var(--syntax-brand-bright);
+  --color-brand-soft: var(--syntax-brand-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
